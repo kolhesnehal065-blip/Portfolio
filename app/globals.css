@@ -82,6 +82,14 @@
       color: var(--wine);
     }
     .scroll-progress { position: absolute; z-index: 1; right: 0; bottom: 0; left: 0; height: 2px; transform: scaleX(0); transform-origin: left center; background: var(--wine); pointer-events: none; }
+    .site-loader { position: fixed; z-index: 130; inset: 0; display: none; place-items: center; background: var(--paper); color: var(--ink); }
+    .loader-content { width: min(280px, calc(100% - 48px)); display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .loader-mark { display: grid; width: 68px; aspect-ratio: 1; place-items: center; }
+    .loader-mark .brand-mark { width: 100%; }
+    .loader-name { margin-top: 18px; font-family: var(--display); font-size: 19px; font-weight: 750; letter-spacing: -.045em; }
+    .loader-track { width: 100%; height: 2px; margin-top: 26px; overflow: hidden; background: #e2d6ce; }
+    .loader-fill { display: block; width: 100%; height: 100%; transform: scaleX(0); transform-origin: left center; background: var(--wine); }
+    .loader-caption { margin: 12px 0 0; color: var(--muted); font-family: var(--mono); font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
     .nav-links { display: flex; align-items: center; gap: clamp(18px, 3vw, 38px); }
     .nav-links a {
       position: relative;

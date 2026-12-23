@@ -299,6 +299,17 @@ const socialLinks = {
   linkedin: "https://www.linkedin.com/in/snehal-kolhe-453860352/",
 };
 
+function BrandMark() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19.5" fill="currentColor" />
+      <text x="7.5" y="28" fill="#ead7b8" fontFamily="Allura, cursive" fontSize="27">S</text>
+      <path d="M23 13v15m0-7 8-8m-8 8 8 7" fill="none" stroke="#ead7b8" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.35" />
+      <circle cx="31.5" cy="10" r="1" fill="#ead7b8" />
+    </svg>
+  );
+}
+
 function GithubIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -372,12 +383,43 @@ export default function Home() {
     const media = gsap.matchMedia();
 
     media.add("(prefers-reduced-motion: no-preference)", () => {
+      const loader = scope.querySelector<HTMLElement>(".site-loader");
+      let loaderWasSeen = false;
+      try {
+        loaderWasSeen = window.sessionStorage.getItem("snehal-portfolio-loader") === "done";
+      } catch {
+        loaderWasSeen = false;
+      }
+      const playIntro = !loaderWasSeen && window.scrollY <= 20;
+
+      if (playIntro && loader) {
+        gsap.set(loader, { display: "grid", autoAlpha: 1 });
+        const loaderTimeline = gsap.timeline({
+          onComplete: () => {
+            try {
+              window.sessionStorage.setItem("snehal-portfolio-loader", "done");
+            } catch {
+              // The loader can still complete when storage is unavailable.
+            }
+          },
+        });
+        loaderTimeline
+          .from(".loader-mark", { scale: 0.74, rotation: -14, autoAlpha: 0, duration: 0.52, ease: "back.out(1.6)" })
+          .from(".loader-name, .loader-caption", { y: 10, autoAlpha: 0, duration: 0.42, stagger: 0.08, ease: "power2.out" }, "-=0.18")
+          .fromTo(".loader-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.12, ease: "power2.inOut" }, 0.25)
+          .to(".loader-content", { y: -8, autoAlpha: 0, duration: 0.34, ease: "power2.in" }, 1.46)
+          .to(loader, { autoAlpha: 0, duration: 0.38, ease: "power2.inOut" }, 1.48)
+          .set(loader, { display: "none" });
+      } else if (loader) {
+        gsap.set(loader, { display: "none" });
+      }
+
       let resizeSplash: (() => void) | undefined;
       let restoreScroll = () => {};
       const splashCanvas = splashRef.current;
       const splashContext = splashCanvas?.getContext("2d", { alpha: true });
 
-      if (splashCanvas && splashContext && window.scrollY <= 20) {
+      if (playIntro && splashCanvas && splashContext) {
         const oldHtmlOverflow = document.documentElement.style.overflow;
         const oldBodyOverflow = document.body.style.overflow;
         restoreScroll = () => {
@@ -573,15 +615,18 @@ export default function Home() {
   return (
     <div className="site-shell" ref={pageRef}>
       <a className="skip-link" href="#main">Skip to content</a>
+      <div className="site-loader" aria-hidden="true">
+        <div className="loader-content">
+          <div className="loader-mark"><BrandMark /></div>
+          <div className="loader-name">Snehal Kolhe</div>
+          <div className="loader-track"><span className="loader-fill" /></div>
+          <p className="loader-caption">Making room for what comes next</p>
+        </div>
+      </div>
       <header className="topbar">
         <nav className="nav wrap" aria-label="Main navigation">
           <a className="brand" href="#top" aria-label="Snehal Kolhe, home">
-            <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
-              <circle cx="20" cy="20" r="19.5" fill="currentColor" />
-              <text x="7.5" y="28" fill="#ead7b8" fontFamily="Allura, cursive" fontSize="27">S</text>
-              <path d="M23 13v15m0-7 8-8m-8 8 8 7" fill="none" stroke="#ead7b8" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.35" />
-              <circle cx="31.5" cy="10" r="1" fill="#ead7b8" />
-            </svg>
+            <BrandMark />
             <span>Snehal Kolhe</span>
           </a>
           <div className="nav-links">
