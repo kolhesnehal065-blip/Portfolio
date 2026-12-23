@@ -519,9 +519,9 @@ export default function Home() {
       <main id="main">
         <section className="hero wrap" id="top" aria-labelledby="hero-title">
           <div className="hero-copy">
-            <div className="eyebrow hero-kicker">Computer engineering · Full stack</div>
+            <div className="eyebrow hero-kicker">Snehal Kolhe / Computer engineering</div>
             <h1 id="hero-title"><span className="hero-line">A different</span><span className="hero-line name-last">perspective.</span></h1>
-            <p className="hero-summary">I’m a <strong>computer engineering student and full-stack developer</strong> interested in making everyday workflows clearer through thoughtful web experiences and practical AI.</p>
+            <p className="hero-summary">I build thoughtful web experiences and explore practical AI, bringing a curious engineering mindset to everyday problems.</p>
             <div className="hero-actions">
               <a className="button" href="#work">Explore selected work <ArrowIcon /></a>
               <a className="button secondary" href="#about">A little about me</a>
@@ -646,17 +646,17 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="contact wrap" id="contact" aria-labelledby="contact-title">
-          <div className="contact-inner reveal">
+        <section className="contact" id="contact" aria-labelledby="contact-title">
+          <div className="contact-inner wrap reveal">
             <div>
-              <div className="section-kicker">Say hello</div>
-              <h2 id="contact-title">Let’s make something useful.</h2>
-              <p className="contact-copy">I’m always glad to connect with people who care about thoughtful software, community-focused ideas, and learning by building.</p>
+              <div className="section-kicker">Have an idea in mind?</div>
+              <h2 id="contact-title">Let&apos;s build<br /><em>what&apos;s next.</em></h2>
+              <p className="contact-copy">I&apos;m happy to connect about internships, collaborative projects, and thoughtful ways to use technology.</p>
             </div>
             <div className="contact-links">
+              <a className="contact-cta" href={socialLinks.linkedin} target="_blank" rel="noreferrer">Start a conversation <ArrowIcon /></a>
               <a href={socialLinks.github} target="_blank" rel="noreferrer"><span><GithubIcon /></span>GitHub</a>
               <a href={socialLinks.linkedin} target="_blank" rel="noreferrer"><span><LinkedinIcon /></span>LinkedIn</a>
-              <p className="contact-note">Email contact can be added here once you choose which address to publish.</p>
             </div>
           </div>
         </section>
