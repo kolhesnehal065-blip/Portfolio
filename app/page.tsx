@@ -424,6 +424,7 @@ export default function Home() {
       const entrance = gsap.timeline({ defaults: { ease: "power3.out" } });
       entrance
         .from(".topbar", { y: -18, autoAlpha: 0, duration: 0.65 })
+        .from(".brand-mark", { rotation: -18, scale: 0.76, transformOrigin: "50% 50%", duration: 0.52 }, "-=0.38")
         .from(".hero-kicker", { y: 12, autoAlpha: 0, duration: 0.45 }, "-=0.3")
         .from(".hero-line", { yPercent: 115, duration: 0.85, stagger: 0.11 }, "-=0.14")
         .from(".hero-summary, .hero-actions", { y: 18, autoAlpha: 0, duration: 0.6, stagger: 0.1 }, "-=0.38")
@@ -432,6 +433,16 @@ export default function Home() {
 
       gsap.to(".orbit", { rotation: 360, duration: 24, ease: "none", repeat: -1 });
       gsap.to(".orbit", { y: -7, duration: 2.6, ease: "sine.inOut", repeat: -1, yoyo: true });
+
+      gsap.fromTo(
+        ".scroll-progress",
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          ease: "none",
+          scrollTrigger: { trigger: ".site-shell", start: "top top", end: "bottom bottom", scrub: true },
+        },
+      );
 
       gsap.fromTo(
         ".project-grid",
@@ -461,6 +472,73 @@ export default function Home() {
             trigger: ".expertise-grid",
             start: "top 82%",
             toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".project-card",
+        { y: 34, scale: 0.98, autoAlpha: 0 },
+        {
+          y: 0,
+          scale: 1,
+          autoAlpha: 1,
+          duration: 0.68,
+          stagger: 0.14,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".project-grid",
+            start: "top 82%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".timeline-item",
+        { x: -22, autoAlpha: 0 },
+        {
+          x: 0,
+          autoAlpha: 1,
+          duration: 0.65,
+          stagger: 0.16,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".timeline",
+            start: "top 82%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".skill-group",
+        { y: 22, autoAlpha: 0 },
+        {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.62,
+          stagger: 0.11,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".skill-groups",
+            start: "top 84%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
+
+      gsap.fromTo(
+        ".manifesto-orbit",
+        { rotation: -12 },
+        {
+          rotation: 18,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".manifesto",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1,
           },
         },
       );
@@ -498,7 +576,12 @@ export default function Home() {
       <header className="topbar">
         <nav className="nav wrap" aria-label="Main navigation">
           <a className="brand" href="#top" aria-label="Snehal Kolhe, home">
-            <span className="brand-mark" aria-hidden="true">SK</span>
+            <svg className="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="19.5" fill="currentColor" />
+              <text x="7.5" y="28" fill="#ead7b8" fontFamily="Allura, cursive" fontSize="27">S</text>
+              <path d="M23 13v15m0-7 8-8m-8 8 8 7" fill="none" stroke="#ead7b8" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.35" />
+              <circle cx="31.5" cy="10" r="1" fill="#ead7b8" />
+            </svg>
             <span>Snehal Kolhe</span>
           </a>
           <div className="nav-links">
@@ -512,6 +595,7 @@ export default function Home() {
             <a href={socialLinks.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn profile"><LinkedinIcon /></a>
           </div>
         </nav>
+        <div className="scroll-progress" aria-hidden="true" />
       </header>
 
       <canvas className="spiral-splash" ref={splashRef} aria-hidden="true" />
@@ -598,7 +682,7 @@ export default function Home() {
             </div>
             <div className="project-grid">
               {projects.map((project) => (
-                <article className="project-card reveal" key={project.title}>
+                <article className="project-card" key={project.title}>
                   <ProjectArtwork type={project.art} />
                   <div className="project-content">
                     <div className="project-meta"><span>{project.type}</span><span className="project-number">{project.number}</span></div>
@@ -622,7 +706,7 @@ export default function Home() {
               <p>Good software comes from asking better questions, sharing progress early, and making the next iteration clearer than the last.</p>
               <div className="mini-mark" aria-hidden="true">SK</div>
             </div>
-            <div className="timeline reveal">
+            <div className="timeline">
               <article className="timeline-item"><div className="timeline-year">Experience</div><div><h3>PugArch Technology</h3><div className="role">Full Stack Developer Intern</div><p>Contributed within a collaborative software team through UI improvements, testing, documentation, and knowledge sharing. Gained exposure to frontend and backend workflows, databases, and Git-based collaboration.</p></div></article>
               <article className="timeline-item"><div className="timeline-year">Education</div><div><h3>SSBT’s College of Engineering &amp; Technology</h3><div className="role">Computer Engineering · Expected graduation 2028</div><p>Building a foundation in software engineering while developing practical web projects and exploring AI-oriented ideas.</p></div></article>
               <article className="timeline-item"><div className="timeline-year">Next</div><div><h3>Keep making, keep learning</h3><div className="role">Full-stack development · Useful AI</div><p>Interested in production-minded software, thoughtful interfaces, and solving everyday problems with technology.</p></div></article>
@@ -636,7 +720,7 @@ export default function Home() {
               <div><div className="section-kicker">Tools &amp; topics</div><h2 id="skills-title">What I’m working with.</h2></div>
               <p className="section-intro">A developing toolkit across web engineering, databases, collaboration, and AI exploration.</p>
             </div>
-            <div className="skill-groups reveal">
+            <div className="skill-groups">
               <div className="skill-group"><div className="micro-label">01 / Frontend</div><h3>Build the interface</h3><p>HTML · CSS · JavaScript<br />React · Next.js</p></div>
               <div className="skill-group"><div className="micro-label">02 / Backend</div><h3>Connect the pieces</h3><p>Node.js · Express.js<br />PostgreSQL</p></div>
               <div className="skill-group"><div className="micro-label">03 / Workflow</div><h3>Work together</h3><p>Git · GitHub · VS Code<br />Testing · Documentation</p></div>
